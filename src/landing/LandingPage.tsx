@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import type { FormEvent } from 'react'
 import L from 'leaflet'
+import ContactWizard from './ContactWizard'
 import 'leaflet/dist/leaflet.css'
 
 // Intersection Observer hook for fade-in animations
@@ -309,13 +309,7 @@ function IPTV() {
 
 // ===== CONTACT =====
 function Contact() {
-  const [submitted, setSubmitted] = useState(false)
   const ref = useFadeIn()
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    setSubmitted(true)
-  }
 
   return (
     <section className="contact" id="contact">
@@ -362,29 +356,7 @@ function Contact() {
             </div>
           </div>
 
-          <div>
-            {submitted ? (
-              <div className="form-success">
-                Dziękujemy! Odezwiemy się wkrótce.
-              </div>
-            ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
-                <div className="form-field">
-                  <label htmlFor="name">Imię i nazwisko</label>
-                  <input type="text" id="name" placeholder="Jan Kowalski" />
-                </div>
-                <div className="form-field">
-                  <label htmlFor="phone">Telefon</label>
-                  <input type="tel" id="phone" placeholder="+48 ..." />
-                </div>
-                <div className="form-field">
-                  <label htmlFor="message">Wiadomość</label>
-                  <textarea id="message" placeholder="W czym możemy pomóc?" />
-                </div>
-                <button type="submit" className="btn btn-primary">Wyślij zapytanie</button>
-              </form>
-            )}
-          </div>
+          <ContactWizard />
         </div>
       </div>
     </section>
@@ -415,7 +387,7 @@ function Footer() {
           <p className="footer-operator">
             Operator Internetowy LEZMAN — Leżajsk
           </p>
-          <p className="footer-version">v0.3.0 — Portal Klienta + Panel Admina</p>
+          <p className="footer-version">v0.4.0 — Formularz 3-krokowy</p>
         </div>
       </div>
     </footer>
