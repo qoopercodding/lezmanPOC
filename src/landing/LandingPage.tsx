@@ -415,7 +415,7 @@ function Footer() {
           <p className="footer-operator">
             Operator Internetowy LEZMAN — Leżajsk
           </p>
-          <p className="footer-version">v0.2.0 — Portal Klienta</p>
+          <p className="footer-version">v0.3.0 — Portal Klienta + Panel Admina</p>
         </div>
       </div>
     </footer>
