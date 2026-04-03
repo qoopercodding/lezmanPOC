@@ -5,7 +5,11 @@ import LandingPage from './landing/LandingPage'
 import LoginPage from './portal/LoginPage'
 import PortalLayout from './portal/PortalLayout'
 import Dashboard from './portal/Dashboard'
-import Placeholder from './portal/Placeholder'
+import ServicesPage from './portal/ServicesPage'
+import InvoicesPage from './portal/InvoicesPage'
+import SupportPage from './portal/SupportPage'
+import ProfilePage from './portal/ProfilePage'
+import SpeedtestPage from './portal/SpeedtestPage'
 import './App.css'
 
 function App() {
@@ -27,11 +31,11 @@ function App() {
           }>
             <Route index element={<Navigate to="/portal/dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
-            <Route path="services" element={<Placeholder />} />
-            <Route path="invoices" element={<Placeholder />} />
-            <Route path="support" element={<Placeholder />} />
-            <Route path="profile" element={<Placeholder />} />
-            <Route path="speedtest" element={<Placeholder />} />
+            <Route path="services" element={<ServicesPage />} />
+            <Route path="invoices" element={<InvoicesPage />} />
+            <Route path="support" element={<SupportPage />} />
+            <Route path="profile" element={<ProfilePage />} />
+            <Route path="speedtest" element={<SpeedtestPage />} />
           </Route>
 
           {/* Catch-all */}
