@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import L from 'leaflet'
 import ContactWizard from './ContactWizard'
+import { usePrices } from '../PriceContext'
 import 'leaflet/dist/leaflet.css'
 
 // Intersection Observer hook for fade-in animations
@@ -62,6 +63,7 @@ function Navbar() {
 
 // ===== HERO =====
 function Hero() {
+  const { prices } = usePrices()
   return (
     <section className="hero">
       <div className="hero-bg">
@@ -69,13 +71,13 @@ function Hero() {
       </div>
       <div className="container">
         <div className="hero-content">
-          <h1>Szybki <span>Internet</span> dla Leżajska</h1>
+          <h1>{prices.heroTitle.replace('Internet', '<span>Internet</span>').includes('<span>') ? <>{prices.heroTitle.split('Internet')[0]}<span>Internet</span>{prices.heroTitle.split('Internet')[1]}</> : <>{prices.heroTitle}</>}</h1>
           <p className="hero-sub">
-            Światłowód i internet radiowy. Działamy od 1994 roku.
+            {prices.heroSubtitle}
           </p>
           <div className="hero-buttons">
             <a href="#packages" className="btn btn-primary">Zobacz pakiety</a>
-            <a href="tel:+4817XXXXXXX" className="btn btn-outline">
+            <a href="tel:+48172400000" className="btn btn-outline">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               Zadzwoń do nas
             </a>
@@ -107,6 +109,7 @@ function Hero() {
 // ===== PACKAGES =====
 function Packages() {
   const ref = useFadeIn()
+  const { prices } = usePrices()
   return (
     <section className="packages" id="packages">
       <div className="container">
@@ -123,7 +126,7 @@ function Packages() {
             <div className="package-name">Internet Radiowy</div>
             <div className="package-speed">20/4 Mb/s</div>
             <div className="package-tech">Technologia 5 GHz</div>
-            <div className="package-price">40 zł<span>/mies</span></div>
+            <div className="package-price">{prices.radio} zł<span>/mies</span></div>
             <a href="#contact" className="btn btn-outline">Zamów</a>
           </div>
 
@@ -137,7 +140,7 @@ function Packages() {
             <div className="package-name">Światłowód START</div>
             <div className="package-speed">150/50 Mb/s</div>
             <div className="package-tech">Światłowód</div>
-            <div className="package-price">40 zł<span>/mies</span></div>
+            <div className="package-price">{prices.fiber150} zł<span>/mies</span></div>
             <a href="#contact" className="btn btn-primary">Zamów</a>
           </div>
 
@@ -152,7 +155,7 @@ function Packages() {
             <div className="package-name">Światłowód MAX</div>
             <div className="package-speed">250/50 Mb/s</div>
             <div className="package-tech">Światłowód</div>
-            <div className="package-price">60 zł<span>/mies</span></div>
+            <div className="package-price">{prices.fiber250} zł<span>/mies</span></div>
             <a href="#contact" className="btn btn-outline">Zamów</a>
           </div>
         </div>
@@ -177,6 +180,7 @@ function CoverageMap() {
       center: [50.2635, 22.4222],
       zoom: 13,
       scrollWheelZoom: false,
+      attributionControl: false,
     })
     mapInstanceRef.current = map
 
@@ -213,7 +217,7 @@ function CoverageMap() {
         <div className="map-container" ref={mapRef} />
         <p className="map-note">
           Nie wiesz czy masz zasięg? Zadzwoń:{' '}
-          <a href="tel:+4817XXXXXXX">+48 17 XXX XX XX</a>
+          <a href="tel:+48172400000">+48 17 240 00 00</a>
         </p>
       </div>
     </section>
@@ -256,6 +260,46 @@ function WhyUs() {
               <div className="feature-icon">{f.icon}</div>
               <h3>{f.title}</h3>
               <p>{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// ===== TESTIMONIALS =====
+function Testimonials() {
+  const ref = useFadeIn()
+  const reviews = [
+    {
+      text: 'Używam internetu od Lezmana od ponad 8 lat. Zawsze szybka reakcja na zgłoszenia, nigdy nie czekałem dłużej niż 24 godziny.',
+      author: 'Piotr W.',
+      since: 'klient od 2016 r.',
+    },
+    {
+      text: 'Przeszedłem z Orange i różnica jest kolosalna. Cena niższa, a jakość lepsza. Polecam każdemu w Leżajsku.',
+      author: 'Tomasz K.',
+      since: 'klient od 2022 r.',
+    },
+    {
+      text: 'Instalacja w jeden dzień, zero problemów. Technicy przyjeżdżają punktualnie i tłumaczą wszystko po ludzku.',
+      author: 'Anna M.',
+      since: 'klientka od 2023 r.',
+    },
+  ]
+
+  return (
+    <section className="testimonials">
+      <div className="container">
+        <h2 className="section-title">Co mówią nasi <span>klienci</span>?</h2>
+        <div className="testimonials-grid" ref={ref}>
+          {reviews.map((r, i) => (
+            <div className="testimonial-card fade-in" key={i} style={{ transitionDelay: `${i * 0.15}s` }}>
+              <div className="testimonial-quote">"</div>
+              <p className="testimonial-text">{r.text}</p>
+              <div className="testimonial-stars">⭐⭐⭐⭐⭐</div>
+              <div className="testimonial-author">— {r.author}, <span>{r.since}</span></div>
             </div>
           ))}
         </div>
@@ -324,7 +368,7 @@ function Contact() {
               </div>
               <div>
                 <div className="contact-item-label">Telefon</div>
-                <div className="contact-item-value phone">+48 17 XXX XX XX</div>
+                <div className="contact-item-value phone">+48 17 240 00 00</div>
               </div>
             </div>
             <div className="contact-item">
@@ -419,6 +463,7 @@ export default function LandingPage() {
       <Packages />
       <CoverageMap />
       <WhyUs />
+      <Testimonials />
       <IPTV />
       <Contact />
       <Footer />

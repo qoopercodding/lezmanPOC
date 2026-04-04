@@ -21,21 +21,32 @@ const MOCK_USER: User = {
   clientNumber: '12345',
 }
 
+function getInitialUser(): User | null {
+  if (sessionStorage.getItem('lezman_portal_auth') === 'true') {
+    return MOCK_USER
+  }
+  return null
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
+  const [user, setUser] = useState<User | null>(getInitialUser)
 
   const login = (username: string, password: string): boolean => {
     if (
       (username === 'klient@lezman.pl' || username === '12345') &&
       password === 'demo2026'
     ) {
+      sessionStorage.setItem('lezman_portal_auth', 'true')
       setUser(MOCK_USER)
       return true
     }
     return false
   }
 
-  const logout = () => setUser(null)
+  const logout = () => {
+    sessionStorage.removeItem('lezman_portal_auth')
+    setUser(null)
+  }
 
   return (
     <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user }}>

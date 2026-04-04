@@ -1,22 +1,38 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import type { FormEvent } from 'react'
 import { useAuth } from './AuthContext'
+import { useToast } from '../ToastContext'
 import './portal.css'
 
 export default function ProfilePage() {
   const { user } = useAuth()
+  const { showToast } = useToast()
+  const newPassRef = useRef<HTMLInputElement>(null)
+  const confirmPassRef = useRef<HTMLInputElement>(null)
   const [saved, setSaved] = useState(false)
   const [passChanged, setPassChanged] = useState(false)
 
   const handleSave = (e: FormEvent) => {
     e.preventDefault()
     setSaved(true)
+    showToast('Dane zostały zaktualizowane', 'success')
     setTimeout(() => setSaved(false), 2500)
   }
 
   const handlePassChange = (e: FormEvent) => {
     e.preventDefault()
+    const newPass = newPassRef.current?.value || ''
+    const confirm = confirmPassRef.current?.value || ''
+    if (newPass !== confirm) {
+      showToast('Hasła nie są identyczne', 'error')
+      return
+    }
+    if (newPass.length < 8) {
+      showToast('Hasło musi mieć minimum 8 znaków', 'error')
+      return
+    }
     setPassChanged(true)
+    showToast('Hasło zostało zmienione', 'success')
     setTimeout(() => setPassChanged(false), 2500)
   }
 
@@ -62,11 +78,11 @@ export default function ProfilePage() {
             </div>
             <div className="form-field">
               <label>Nowe hasło</label>
-              <input type="password" placeholder="Minimum 8 znaków" />
+              <input type="password" placeholder="Minimum 8 znaków" ref={newPassRef} />
             </div>
             <div className="form-field">
               <label>Potwierdź nowe hasło</label>
-              <input type="password" placeholder="Powtórz nowe hasło" />
+              <input type="password" placeholder="Powtórz nowe hasło" ref={confirmPassRef} />
             </div>
             <button type="submit" className="btn btn-primary">
               {passChanged ? '✓ Hasło zmienione' : 'Zmień hasło'}

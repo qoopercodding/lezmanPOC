@@ -89,6 +89,13 @@ export default function Dashboard() {
         />
       </div>
 
+      {/* Network status */}
+      <div className="dash-network-status">
+        <div className="network-status-dot green" />
+        <span className="network-status-text">Sieć działa normalnie</span>
+        <span className="network-status-time">Sprawdzono: dzisiaj 08:00</span>
+      </div>
+
       {/* Quick actions */}
       <div className="dash-section">
         <h2>Szybkie akcje</h2>

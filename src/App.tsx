@@ -1,6 +1,8 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './portal/AuthContext'
 import { AdminAuthProvider } from './admin/AdminAuthContext'
+import { ToastProvider } from './ToastContext'
+import { PriceProvider } from './PriceContext'
 import { ProtectedRoute } from './portal/ProtectedRoute'
 import { AdminProtectedRoute } from './admin/AdminProtectedRoute'
 import LandingPage from './landing/LandingPage'
@@ -25,6 +27,8 @@ import './App.css'
 
 function App() {
   return (
+    <PriceProvider>
+    <ToastProvider>
     <AuthProvider>
       <AdminAuthProvider>
         <HashRouter>
@@ -73,6 +77,8 @@ function App() {
         </HashRouter>
       </AdminAuthProvider>
     </AuthProvider>
+    </ToastProvider>
+    </PriceProvider>
   )
 }
 

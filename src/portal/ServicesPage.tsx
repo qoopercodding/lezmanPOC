@@ -63,6 +63,16 @@ export default function ServicesPage() {
         </div>
       </div>
 
+      {/* Service history */}
+      <div className="service-history">
+        <h2>Historia usługi</h2>
+        <ul className="service-history-list">
+          <li><span className="sh-date">01.03.2024</span> <span className="sh-text">Aktywacja: Światłowód START 150/50 Mb/s</span></li>
+          <li><span className="sh-date">01.03.2024</span> <span className="sh-text">Instalacja bezpłatna (umowa 24 msc)</span></li>
+          <li><span className="sh-date">28.02.2024</span> <span className="sh-text">Podpisanie umowy nr LEZ/2024/0345</span></li>
+        </ul>
+      </div>
+
       {/* IPTV addon */}
       <div className="service-addon-card">
         <div className="addon-info">

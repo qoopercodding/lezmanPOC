@@ -14,18 +14,29 @@ interface AdminAuthContextType {
 
 const AdminAuthContext = createContext<AdminAuthContextType | null>(null)
 
+function getInitialAdmin(): AdminUser | null {
+  if (sessionStorage.getItem('lezman_admin_auth') === 'true') {
+    return { name: 'Administrator', role: 'admin' }
+  }
+  return null
+}
+
 export function AdminAuthProvider({ children }: { children: ReactNode }) {
-  const [admin, setAdmin] = useState<AdminUser | null>(null)
+  const [admin, setAdmin] = useState<AdminUser | null>(getInitialAdmin)
 
   const login = (username: string, password: string): boolean => {
     if (username === 'admin' && password === 'lezman2026!') {
+      sessionStorage.setItem('lezman_admin_auth', 'true')
       setAdmin({ name: 'Administrator', role: 'admin' })
       return true
     }
     return false
   }
 
-  const logout = () => setAdmin(null)
+  const logout = () => {
+    sessionStorage.removeItem('lezman_admin_auth')
+    setAdmin(null)
+  }
 
   return (
     <AdminAuthContext.Provider value={{ admin, login, logout, isAdmin: !!admin }}>
